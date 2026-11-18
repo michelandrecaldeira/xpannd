@@ -9,6 +9,11 @@
     { "source": "/xpanndcrm/:path*", "destination": "/force/:path*", "permanent": false },
     { "source": "/XPANNDCRM", "destination": "/force/", "permanent": false },
     { "source": "/XPANNDCRM/", "destination": "/force/", "permanent": false },
+    { "source": "/job", "destination": "/job/", "permanent": false },
+    { "source": "/Job", "destination": "/job/", "permanent": false },
+    { "source": "/Job/", "destination": "/job/", "permanent": false },
+    { "source": "/JOB", "destination": "/job/", "permanent": false },
+    { "source": "/JOB/", "destination": "/job/", "permanent": false },
     { "source": "/ai", "destination": "/ai/", "permanent": false },
     { "source": "/AI", "destination": "/ai/", "permanent": false },
     { "source": "/AI/", "destination": "/ai/", "permanent": false },
@@ -19,11 +24,19 @@
   ],
   "rewrites": [
     { "source": "/force/", "destination": "https://xpanndcrm.vercel.app/force/" },
-    { "source": "/force/:path*", "destination": "https://xpanndcrm.vercel.app/force/:path*" }
+    { "source": "/force/:path*", "destination": "https://xpanndcrm.vercel.app/force/:path*" },
+    { "source": "/job/", "destination": "https://xpanndcrm.vercel.app/job/" },
+    { "source": "/job/:path*", "destination": "https://xpanndcrm.vercel.app/job/:path*" }
   ],
   "headers": [
     {
       "source": "/force/(.*)",
+      "headers": [
+        { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
+      ]
+    },
+    {
+      "source": "/job/(.*)",
       "headers": [
         { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
       ]
